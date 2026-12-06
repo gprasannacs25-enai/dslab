@@ -1,8 +1,0 @@
-Name: G PRASANNA
-USN: 1WN25CS078
-
------ SINGLY LINKED LIST INSERTION -----
-Enter your choice: 1
-Enter value: 10
-Enter your choice: 3
-List: 10
