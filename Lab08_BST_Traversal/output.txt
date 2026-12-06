@@ -1,0 +1,20 @@
+Name: G PRASANNA
+USN: 1WN25CS078
+
+----- BINARY SEARCH TREE -----
+Enter your choice: 1
+Enter number of elements: 7
+Enter 7 elements: 50 30 70 20 40 60 80
+BST constructed successfully
+Enter your choice: 2
+Inorder : 20 30 40 50 60 70 80
+Enter your choice: 5
+Tree (rotated 90 degrees, root on the left):
+
+        80
+    70
+        60
+50
+        40
+    30
+        20

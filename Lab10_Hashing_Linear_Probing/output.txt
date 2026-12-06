@@ -1,0 +1,14 @@
+Name: G PRASANNA
+USN: 1WN25CS078
+
+----- HASHING WITH LINEAR PROBING -----
+Enter your choice: 1
+Enter number of keys (maximum 20): 5
+Enter keys: 23 43 13 27 33
+Keys inserted successfully
+Enter your choice: 2
+Address 03 : 23
+Address 04 : 43
+Address 05 : 13
+Address 07 : 27
+Address 08 : 33

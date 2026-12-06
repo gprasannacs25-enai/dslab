@@ -1,0 +1,8 @@
+Name: G PRASANNA
+USN: 1WN25CS078
+
+----- QUEUE USING ARRAY -----
+Enter your choice: 1
+Enter value: 11
+Enter your choice: 3
+Queue: 11
