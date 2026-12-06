@@ -1,8 +1,0 @@
-Name: G PRASANNA
-USN: 1WN25CS078
-
------ CIRCULAR QUEUE -----
-Enter your choice: 1
-Enter value: 11
-Enter your choice: 3
-Circular Queue: 11
