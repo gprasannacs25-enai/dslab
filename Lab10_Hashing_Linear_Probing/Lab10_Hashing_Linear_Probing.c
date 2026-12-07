@@ -1,40 +1,67 @@
 #include <stdio.h>
-#define M 10
+#define MAX 100
 
-int main(void) {
-  int ht[M], keys[20], n, i, j, pos, choice;
-  printf("Name: G PRASANNA\nUSN: 1WN25CS078\n\n");
-  while (1) {
-    printf("\n----- HASHING WITH LINEAR PROBING -----\n");
-    printf(
-        "1. Insert keys\n2. Display hash table\n3. Exit\nEnter your choice: ");
-    scanf("%d", &choice);
-    switch (choice) {
-    case 1:
-      for (i = 0; i < M; i++)
-        ht[i] = -1;
-      printf("Enter number of keys (maximum 20): ");
-      scanf("%d", &n);
-      printf("Enter keys: ");
-      for (i = 0; i < n; i++) {
-        scanf("%d", &keys[i]);
-        pos = keys[i] % M;
-        for (j = 0; j < M && ht[pos] != -1; j++)
-          pos = (pos + 1) % M;
-        if (j < M)
-          ht[pos] = keys[i];
-      }
-      printf("Keys inserted successfully\n");
-      break;
-    case 2:
-      printf("Hash Table (linear probing):\n");
-      for (i = 0; i < M; i++)
-        printf("Address %02d : %d\n", i, ht[i]);
-      break;
-    case 3:
-      return 0;
-    default:
-      printf("Invalid choice\n");
+int ht[MAX];
+int m;
+
+void insert(int key)
+{
+    int addr, i, count = 0;
+
+    addr = key % m;
+    i = addr;
+
+    while (ht[i] != -1)
+    {
+        printf("Collision for key %d at address %02d\n", key, i);
+        i = (i + 1) % m;
+        count++;
+        if (count == m)
+        {
+            printf("Hash table is full. Key %d cannot be inserted\n", key);
+            return;
+        }
     }
-  }
+
+    ht[i] = key;
+    printf("Key %d stored at address %02d\n", key, i);
+}
+
+void display()
+{
+    int i;
+    printf("\nHash Table\n");
+    printf("Address\tKey\n");
+    for (i = 0; i < m; i++)
+    {
+        if (ht[i] == -1)
+            printf("%02d\t----\n", i);
+        else
+            printf("%02d\t%d\n", i, ht[i]);
+    }
+}
+
+int main()
+{
+    int n, i, key;
+
+    printf("Name: G PRASANNA\nUSN: 1WN25CS078\n\n");
+    printf("Enter the size of hash table (m): ");
+    scanf("%d", &m);
+
+    for (i = 0; i < m; i++)
+        ht[i] = -1;
+
+    printf("Enter the number of employee records (N): ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++)
+    {
+        printf("Enter 4-digit key of employee %d: ", i + 1);
+        scanf("%d", &key);
+        insert(key);
+    }
+
+    display();
+    return 0;
 }
